@@ -585,7 +585,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Telefono / WhatsApp</span>
                   <div class="relative flex items-center">
                     <span aria-hidden="true" class="material-symbols-outlined absolute left-3.5 text-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">call</span>
-                    <input type="tel" name="telefono" required placeholder="+56 9 1234 5678" inputmode="tel" class="w-full pl-11 pr-4 py-3 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant font-body text-body-md focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+                    <input type="tel" name="telefono" required placeholder="9 1234 5678" inputmode="tel" class="w-full pl-11 pr-4 py-3 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant font-body text-body-md focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
                   </div>
                 </label>
               </div>
@@ -601,8 +601,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </label>
 
                 <label class="flex flex-col gap-2">
-                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Ciudad y tipo de espacio</span>
-                  <input type="text" name="ciudad_espacio" required placeholder="Ej. Viña del Mar — Universidad / Mall" class="w-full px-4 py-3 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant font-body text-body-md focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Ciudad</span>
+                  <input type="text" name="ciudad" required placeholder="Ej. Viña del Mar" class="w-full px-4 py-3 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant font-body text-body-md focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
                 </label>
               </div>
 
@@ -617,8 +617,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </label>
 
                 <label class="flex flex-col gap-2">
-                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Cantidad o comentarios (opcional)</span>
-                  <input type="text" name="comentarios" placeholder="Ej. 1 equipo, alto flujo diario" class="w-full px-4 py-3 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant font-body text-body-md focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Cantidad de equipos</span>
+                  <input type="number" name="cantidad_equipos" min="1" max="5" value="1" required class="w-full px-4 py-3 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-light-on-surface font-body text-body-md focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
                 </label>
               </div>
 
