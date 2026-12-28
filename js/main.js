@@ -149,10 +149,9 @@ function normalizeStr(str) {
 
 // Build unique city list
 function getCiudades() {
-  var all = CIUDADES_CHILE.concat(CIUDADES_CHILE_COMPLEMENTO);
   var unique = [];
   var seen = {};
-  all.forEach(function(c) {
+  CIUDADES_CHILE.forEach(function(c) {
     if (!seen[c]) {
       seen[c] = true;
       unique.push(c);
