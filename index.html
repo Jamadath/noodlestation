@@ -1,0 +1,664 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ramen Station — Maquinas Expendedoras de Ramen Caliente</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent-neon': '#E11D2E',
+        'accent-broth': '#EE9800',
+        'light-primary': '#B8001D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E11D2E',
+        'light-on-primary-container': '#FFF8F7',
+        'light-secondary': '#855300',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEA619',
+        'light-on-secondary-container': '#684000',
+        'light-tertiary': '#00627F',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#007CA0',
+        'light-on-tertiary-container': '#F4FAFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F7',
+        'light-on-background': '#291716',
+        'light-surface': '#FFF8F7',
+        'light-surface-dim': '#F3D3D0',
+        'light-surface-bright': '#FFF8F7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF0EF',
+        'light-surface-container': '#FFE9E7',
+        'light-surface-container-high': '#FFE1DF',
+        'light-surface-container-highest': '#FCDBD8',
+        'light-on-surface': '#291716',
+        'light-surface-variant': '#FFDAD7',
+        'light-on-surface-variant': '#5D3F3D',
+        'light-outline': '#916F6C',
+        'light-outline-variant': '#E6BDB9',
+        'light-inverse-surface': '#402B2A',
+        'light-inverse-on-surface': '#FFEDEB',
+        'light-inverse-primary': '#FFB3AE',
+        'dark-primary': '#FFB3AE',
+        'dark-on-primary': '#68000C',
+        'dark-primary-container': '#E11D2E',
+        'dark-on-primary-container': '#FFF8F7',
+        'dark-secondary': '#FFB95F',
+        'dark-on-secondary': '#472A00',
+        'dark-secondary-container': '#EE9800',
+        'dark-on-secondary-container': '#5B3800',
+        'dark-tertiary': '#79D1F9',
+        'dark-on-tertiary': '#003546',
+        'dark-tertiary-container': '#007CA0',
+        'dark-on-tertiary-container': '#F4FAFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#000000',
+        'dark-on-background': '#FFFFFF',
+        'dark-surface': '#000000',
+        'dark-surface-dim': '#000000',
+        'dark-surface-bright': '#0A0A0A',
+        'dark-surface-container-lowest': '#000000',
+        'dark-surface-container-low': '#0A0A0A',
+        'dark-surface-container': '#111111',
+        'dark-surface-container-high': '#1A1A1A',
+        'dark-surface-container-highest': '#222222',
+        'dark-on-surface': '#FFFFFF',
+        'dark-surface-variant': '#222222',
+        'dark-on-surface-variant': '#E0E0E0',
+        'dark-outline': '#AD8885',
+        'dark-outline-variant': '#5D3F3D',
+        'dark-inverse-surface': '#FCDBD8',
+        'dark-inverse-on-surface': '#402B2A',
+        'dark-inverse-primary': '#C0001F',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Recursive"', 'sans-serif'],
+        'label': ['"Archivo"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Recursive:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="estilos/styles.css">
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-40 bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl h-16 md:h-20 flex items-center justify-between gap-4 md:gap-6">
+        <a href="#inicio" class="flex items-center gap-2.5 md:gap-3 text-light-on-surface dark:text-dark-on-surface">
+          <span class="inline-flex items-center justify-center w-9 h-9 md:w-10 md:h-10 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container">
+            <span class="material-symbols-outlined text-lg md:text-xl" aria-hidden="true">ramen_dining</span>
+          </span>
+          <span class="font-headline text-title-lg tracking-tight" data-design-text-token="title-lg">Ramen Station</span>
+        </a>
+
+        <nav aria-label="Navegacion principal" class="hidden md:flex items-center gap-8">
+          <a href="#maquina" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Hot Ramen Station</a>
+          <a href="#como-usar" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Modo de uso</a>
+          <a href="#sabores" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Variedad de sabores</a>
+          <a href="#modelos" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Instalacion</a>
+          <a href="#cotizar" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Cotizar</a>
+        </nav>
+
+        <div class="flex items-center gap-2 md:gap-3">
+          <!-- COMPONENT: button-primary -->
+          <a href="#cotizar" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="shrink-0 inline-flex items-center justify-center gap-2 px-3.5 sm:px-5 py-2 md:py-2.5 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90">
+            <span class="hidden sm:inline" data-design-text-token="label-lg">Solicitar cotizacion</span>
+            <span class="sm:hidden" data-design-text-token="label-lg">Cotizar</span>
+          </a>
+
+          <button id="mobile-menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" onclick="toggleMobileMenu()" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <nav id="mobile-nav" hidden aria-label="Menu movil" class="md:hidden px-gutter-md py-4 bg-light-surface-container-low dark:bg-dark-surface-container-low border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-3">
+        <a href="#maquina" onclick="toggleMobileMenu()" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface py-1" data-design-text-token="label-lg">Hot Ramen Station</a>
+        <a href="#como-usar" onclick="toggleMobileMenu()" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface py-1" data-design-text-token="label-lg">Modo de uso</a>
+        <a href="#sabores" onclick="toggleMobileMenu()" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface py-1" data-design-text-token="label-lg">Variedad de sabores</a>
+        <a href="#modelos" onclick="toggleMobileMenu()" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface py-1" data-design-text-token="label-lg">Instalacion</a>
+        <a href="#cotizar" onclick="toggleMobileMenu()" class="font-label text-label-lg text-light-primary dark:text-dark-primary py-1" data-design-text-token="label-lg">Solicitar cotizacion</a>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+      <!-- Hero Section -->
+      <section id="inicio" class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-10 md:py-section">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div class="lg:col-span-7 flex flex-col gap-6">
+            <div class="flex flex-wrap items-center gap-3">
+              <!-- COMPONENT: badge-status -->
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-secondary dark:text-dark-secondary">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Edicion Tokio Night • 24/7</span>
+              </span>
+              <!-- COMPONENT: badge-numeric -->
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-3 py-1 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">90 s</span>
+              </span>
+            </div>
+
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="display-lg">
+              Ramen caliente al instante, listo en 90 segundos
+            </h1>
+
+            <p class="font-body text-body-md md:text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+              Expendedoras inteligentes con diseño urbano nocturno para oficinas, universidades, plazas comerciales y gimnasios. Operacion automatizada sin personal de cocina.
+            </p>
+
+            <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 pt-2">
+              <!-- COMPONENT: button-with-icon -->
+              <a href="#cotizar" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90">
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">ramen_dining</span>
+                <span data-design-text-token="label-lg">Solicitar instalacion</span>
+              </a>
+
+              <!-- COMPONENT: button-secondary -->
+              <a href="#maquina" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest">
+                <span data-design-text-token="label-lg">Ver ficha tecnica</span>
+              </a>
+            </div>
+
+            <!-- Key Operational Metrics -->
+            <div class="grid grid-cols-3 gap-3 sm:gap-6 pt-6 border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex flex-col gap-1">
+                <span class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-md">90 s</span>
+                <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Tiempo de servido</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <span class="font-headline text-headline-md text-light-secondary dark:text-dark-secondary tabular-nums" data-design-text-token="headline-md">92 °C</span>
+                <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Caldo hirviendo</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <span class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-md">~200</span>
+                <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Potes full carga</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Machine Showcase -->
+          <div class="lg:col-span-5">
+            <figure class="p-gutter-md rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-4">
+              <div class="rounded-lg overflow-hidden bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+                <img src="images/image_1.png" alt="Maquina expendedora de ramen instantaneo Ramen Station estilo Tokio Night con letrero luminoso" class="w-full h-auto max-h-[520px] object-contain mx-auto">
+              </div>
+              <figcaption class="flex items-center justify-between gap-4 px-2">
+                <span class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Modelo Tokio Night</span>
+                <span class="font-label text-label-sm text-light-secondary dark:text-dark-secondary tabular-nums shrink-0" data-design-text-token="label-sm">2220 × 1550 × 950 mm</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Machine & Dual Value Section -->
+      <section id="maquina" class="bg-light-surface-container-low dark:bg-dark-surface-container-low border-y border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-10 md:py-section">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div class="lg:col-span-5 flex flex-col gap-4">
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="headline-lg">
+                Potes de ramen y agua caliente 24/7 en una sola estacion
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Expendedora de fideos instantaneos con pantalla tactil de 21.5&#34;, bandejas internas ajustables y suministro continuo de agua caliente las 24 horas.
+              </p>
+
+              <!-- Value blocks for Business & Public -->
+              <div class="flex flex-col gap-4 pt-2">
+                <div class="p-gutter-md md:p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex items-start gap-4">
+                  <span class="material-symbols-outlined text-2xl text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true">payments</span>
+                  <div class="flex flex-col gap-1">
+                    <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Interfaz MDB universal</h3>
+                    <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                      Estandar internacional compatible con validadores de billetes, monederos y terminales sin contacto como Nayax, sin modificar el controlador.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="p-gutter-md md:p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex items-start gap-4">
+                  <span class="material-symbols-outlined text-2xl text-light-secondary dark:text-dark-secondary shrink-0" aria-hidden="true">verified</span>
+                  <div class="flex flex-col gap-1">
+                    <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Garantia y respaldo</h3>
+                    <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                      Incluye 1 año de garantia, soporte tecnico de por vida y envio protegido en caja de madera maciza.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Technical Specs Table -->
+            <div class="lg:col-span-7 p-gutter-lg md:p-gutter-xl rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-6">
+              <div class="flex items-center justify-between gap-4 border-b border-light-outline-variant dark:border-dark-outline-variant pb-4">
+                <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Especificaciones tecnicas</h3>
+                <span class="font-label text-label-sm text-light-secondary dark:text-dark-secondary shrink-0" data-design-text-token="label-sm">RS-TOKIO-01</span>
+              </div>
+
+              <dl class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div class="flex flex-col gap-1 pb-4 border-b border-light-outline-variant dark:border-dark-outline-variant">
+                  <dt class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Dimensiones exteriores</dt>
+                  <dd class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="title-lg">2220 × 1550 × 950 mm</dd>
+                </div>
+                <div class="flex flex-col gap-1 pb-4 border-b border-light-outline-variant dark:border-dark-outline-variant">
+                  <dt class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Peso neto / bruto</dt>
+                  <dd class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="title-lg">320 kg / 360 kg</dd>
+                </div>
+                <div class="flex flex-col gap-1 pb-4 border-b border-light-outline-variant dark:border-dark-outline-variant">
+                  <dt class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Pantalla y bandejas</dt>
+                  <dd class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="title-lg">Tactil 21.5&#34; • Ajustables</dd>
+                </div>
+                <div class="flex flex-col gap-1 pb-4 border-b border-light-outline-variant dark:border-dark-outline-variant">
+                  <dt class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Interfaz de pago</dt>
+                  <dd class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">MDB (Nayax, billetes, monedas)</dd>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <dt class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Monitoreo remoto</dt>
+                  <dd class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="title-lg">Ventas e inventario en tiempo real</dd>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <dt class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Certificaciones</dt>
+                  <dd class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">CE, FCC, KC, RoHS, SGS, ISO9001</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step-by-Step Usage Guide & Demo Video -->
+      <section id="como-usar" class="max-w-7xl mx-auto px-gutter-xl py-section">
+        <div class="flex flex-col gap-2 mb-10">
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="headline-lg">
+            ¿Como se usa la maquina?
+          </h2>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">
+            Prepara tu pote de ramen caliente en cuatro pasos simples o revisa el video demostrativo si tienes dudas.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <ol class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <li class="p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-3">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container shrink-0">
+                <span class="material-symbols-outlined text-xl" aria-hidden="true">touch_app</span>
+              </span>
+              <div class="flex flex-col gap-1">
+                <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">1. Elige y paga en pantalla</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Toca tu sabor favorito en la pantalla de 21.5&#34; y paga escaneando el QR, con tarjeta o efectivo.
+                </p>
+              </div>
+            </li>
+
+            <li class="p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-3">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-secondary dark:text-dark-secondary shrink-0">
+                <span class="material-symbols-outlined text-xl" aria-hidden="true">inventory_2</span>
+              </span>
+              <div class="flex flex-col gap-1">
+                <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">2. Retira tu pote en PUSH</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Recoge el pote sellado en la compuerta inferior PUSH y abre la tapa hasta la mitad.
+                </p>
+              </div>
+            </li>
+
+            <li class="p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-3">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-secondary dark:text-dark-secondary shrink-0">
+                <span class="material-symbols-outlined text-xl" aria-hidden="true">door_open</span>
+              </span>
+              <div class="flex flex-col gap-1">
+                <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">3. Colocalo en el dispensador</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Abre la compuerta metalica bajo el boton verde y apoya tu pote firme sobre la rejilla.
+                </p>
+              </div>
+            </li>
+
+            <li class="p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-3">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container shrink-0">
+                <span class="material-symbols-outlined text-xl" aria-hidden="true">local_fire_department</span>
+              </span>
+              <div class="flex flex-col gap-1">
+                <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">4. Presiona el boton verde</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Manten presionado el boton para servir agua caliente a 92 °C, espera 90 s y disfruta.
+                </p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="lg:col-span-5">
+            <figure class="p-gutter-md rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-3">
+              <div class="rounded-lg overflow-hidden bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest aspect-[9/16] max-h-[480px] mx-auto w-full flex items-center justify-center">
+                <video controls playsinline preload="metadata" aria-label="Video demostrativo de uso de la maquina expendedora Ramen Station Tokio Night" class="w-full h-full object-contain">
+                  <source src="VideoEjemplo.mp4" type="video/mp4">
+                  Tu navegador no soporta la reproduccion de video HTML5.
+                </video>
+              </div>
+              <figcaption class="flex items-center justify-between gap-2 px-1">
+                <span class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Demostracion real</span>
+                <span class="font-label text-label-sm text-light-secondary dark:text-dark-secondary" data-design-text-token="label-sm">Video paso a paso</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Menu / Flavors Section -->
+      <section id="sabores" class="max-w-7xl mx-auto px-gutter-xl py-section">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div class="flex flex-col gap-2">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="headline-lg">
+              Potes disponibles de cada estacion
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose" data-design-text-token="body-md">
+              Variedades de ramen instantaneo listas para retirar del espiral e hidratar al momento en el dispensador de agua caliente.
+            </p>
+          </div>
+          <span class="font-label text-label-sm text-light-secondary dark:text-dark-secondary" data-design-text-token="label-sm">Surtido adaptable por sede</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-4 p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="w-full h-52 rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+              <img src="images/image_2.png" alt="Pote de ramen instantaneo Tonkotsu Clasico con agua caliente" class="w-full h-full object-cover">
+            </div>
+            <header class="flex items-baseline justify-between gap-2">
+              <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Tonkotsu Clasico</h3>
+            </header>
+            <div class="flex-1">
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Pote estilo Fukuoka con caldo cremoso de cerdo, fideos firmes, cebollin y ajonjoli tostado.
+              </p>
+            </div>
+            <div class="pt-2 flex items-center gap-2 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <span class="material-symbols-outlined text-base text-light-secondary dark:text-dark-secondary" aria-hidden="true">schedule</span>
+              <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">90 s • 92 °C</span>
+            </div>
+          </article>
+
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-4 p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="w-full h-52 rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+              <img src="images/image_3.png" alt="Pote de ramen instantaneo Spicy Miso Tokio" class="w-full h-full object-cover">
+            </div>
+            <header class="flex items-baseline justify-between gap-2">
+              <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Spicy Miso Tokio</h3>
+            </header>
+            <div class="flex-1">
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Pote de miso rojo fermentado con aceite de chile japones, elote dulce y notas especiadas.
+              </p>
+            </div>
+            <div class="pt-2 flex items-center gap-2 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <span class="material-symbols-outlined text-base text-light-primary dark:text-dark-primary" aria-hidden="true">whatshot</span>
+              <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">90 s • Picante medio</span>
+            </div>
+          </article>
+
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-4 p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="w-full h-52 rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+              <img src="images/image_4.png" alt="Pote de ramen instantaneo Shoyu de Pollo" class="w-full h-full object-cover">
+            </div>
+            <header class="flex items-baseline justify-between gap-2">
+              <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Shoyu de Pollo</h3>
+            </header>
+            <div class="flex-1">
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Caldo ligero de soya artesanal con pechuga sellada, narutomaki y vegetales al vapor. Ideal para cualquier hora.
+              </p>
+            </div>
+            <div class="pt-2 flex items-center gap-2 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <span class="material-symbols-outlined text-base text-light-secondary dark:text-dark-secondary" aria-hidden="true">schedule</span>
+              <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">85 s • 90 °C</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Installation & Business Models -->
+      <section id="modelos" class="bg-light-surface-container-low dark:bg-dark-surface-container-low border-y border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-xl py-section">
+          <div class="flex flex-col gap-2 mb-10">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="headline-lg">
+              Dos formas de llevar Ramen Station a tu espacio
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose" data-design-text-token="body-md">
+              Elige entre instalacion sin costo para espacios con alto flujo o adquisicion directa para operar tu propio punto de venta.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+            <!-- COMPONENT: card-action -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-6 p-gutter-xl rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex flex-col gap-4">
+                <header class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-light-secondary dark:text-dark-secondary" data-design-text-token="label-sm">Sin inversion inicial • Solo V Region</span>
+                  <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Colocacion en tu local</h3>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Disponible exclusivamente en la V Region para universidades, corporativos, hospitales y centros comerciales. Nosotros nos encargamos de la instalacion, resurtido semanal y mantenimiento preventivo.
+                </p>
+                <ul class="flex flex-col gap-2 font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+                  <li class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-lg text-light-secondary dark:text-dark-secondary" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="body-md">Instalacion y puesta en marcha incluida</span>
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-lg text-light-secondary dark:text-dark-secondary" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="body-md">Comision mensual o convenio por espacio</span>
+                  </li>
+                </ul>
+              </div>
+              <footer>
+                <button type="button" onclick="selectPlan('Colocacion en mi local — V Region')" class="w-full inline-flex items-center justify-center px-6 py-3 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg transition-colors duration-state-change hover:opacity-90">
+                  <span data-design-text-token="label-lg">Solicitar colocacion</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- COMPONENT: card-action -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-6 p-gutter-xl rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex flex-col gap-4">
+                <header class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-light-secondary dark:text-dark-secondary" data-design-text-token="label-sm">Operacion propia</span>
+                  <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Compra de equipo</h3>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Para emprendedores y operadores que buscan el 100 % del margen de venta. Incluye capacitacion operativa, acceso a telemetria y abasto de insumos a precio mayorista.
+                </p>
+                <ul class="flex flex-col gap-2 font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+                  <li class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-lg text-light-secondary dark:text-dark-secondary" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="body-md">Garantia de 12 meses y soporte tecnico</span>
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-lg text-light-secondary dark:text-dark-secondary" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="body-md">Acabado exclusivo estilo Tokio Night</span>
+                  </li>
+                </ul>
+              </div>
+              <footer>
+                <button type="button" onclick="selectPlan('Compra de equipo')" class="w-full inline-flex items-center justify-center px-6 py-3 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest">
+                  <span data-design-text-token="label-lg">Cotizar compra de equipo</span>
+                </button>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quote / Installation Request Section -->
+      <section id="cotizar" class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-10 md:py-section">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <div class="lg:col-span-5 flex flex-col gap-4">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="headline-lg">
+              Solicita tu cotizacion o evaluacion de espacio
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Compartenos donde planeas instalar la maquina y te enviaremos la propuesta economica, plano de medidas y catalogo de sabores en menos de 24 horas.
+            </p>
+            <div class="p-gutter-md md:p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-2">
+              <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Incluye sin costo:</span>
+              <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">• Ficha tecnica electrica y de dimensiones</span>
+              <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">• Estimado de consumo y retorno mensual</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 p-gutter-md md:p-gutter-xl rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+            <form id="quote-form" action="https://formspree.io/f/TU_ENDPOINT_AQUI" method="POST" onsubmit="handleQuoteSubmit(event)" class="flex flex-col gap-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <!-- COMPONENT: input-field-text -->
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-2">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Nombre o empresa</span>
+                  <input type="text" name="nombre_empresa" required placeholder="Ej. Edificio Costanera / Empresa" class="w-full px-4 py-3 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant font-body text-body-md focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+                </label>
+
+                <label class="flex flex-col gap-2">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Telefono / WhatsApp</span>
+                  <div class="relative flex items-center">
+                    <span aria-hidden="true" class="material-symbols-outlined absolute left-3.5 text-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">call</span>
+                    <input type="tel" name="telefono" required placeholder="+56 9 1234 5678" inputmode="tel" class="w-full pl-11 pr-4 py-3 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant font-body text-body-md focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+                  </div>
+                </label>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <!-- COMPONENT: input-field-icon -->
+                <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-2">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Correo electronico</span>
+                  <div class="relative flex items-center">
+                    <span aria-hidden="true" class="material-symbols-outlined absolute left-3.5 text-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">mail</span>
+                    <input type="email" name="email" required placeholder="contacto@tuempresa.cl" inputmode="email" class="w-full pl-11 pr-4 py-3 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant font-body text-body-md focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+                  </div>
+                </label>
+
+                <label class="flex flex-col gap-2">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Ciudad y tipo de espacio</span>
+                  <input type="text" name="ciudad_espacio" required placeholder="Ej. Viña del Mar — Universidad / Mall" class="w-full px-4 py-3 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant font-body text-body-md focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+                </label>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <label class="flex flex-col gap-2">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Modalidad de interes</span>
+                  <select id="plan-select" name="modalidad" class="w-full px-4 py-3 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-body-md focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+                    <option value="Colocacion en mi local — V Region">Colocacion en mi local (solo V Region)</option>
+                    <option value="Compra de equipo">Compra de equipo</option>
+                    <option value="Flotilla de 3 o mas unidades">Flotilla de 3 o mas unidades</option>
+                  </select>
+                </label>
+
+                <label class="flex flex-col gap-2">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Cantidad o comentarios (opcional)</span>
+                  <input type="text" name="comentarios" placeholder="Ej. 1 equipo, alto flujo diario" class="w-full px-4 py-3 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant font-body text-body-md focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+                </label>
+              </div>
+
+              <div class="grid grid-cols-1 gap-5">
+                <label class="flex flex-col gap-2">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">¿Que necesita? (comprar o instalacion en su institucion)</span>
+                  <textarea name="necesidad" required rows="4" placeholder="Describa lo que necesita: comprar equipo o instalar en su institucion, espacio, ubicacion, etc." class="w-full px-4 py-3 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant font-body text-body-md focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary resize-y"></textarea>
+                </label>
+              </div>
+
+              <div class="pt-2 flex flex-col gap-3">
+                <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg transition-colors duration-state-change hover:opacity-90">
+                  <span data-design-text-token="label-lg">Enviar solicitud de cotizacion</span>
+                </button>
+                <p id="quote-feedback" hidden role="status" class="font-body text-body-md text-light-secondary dark:text-dark-secondary text-center" data-design-text-token="body-md">
+                  Gracias por comunicarte con Ramen Station, te contactaremos a la brevedad.
+                </p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-t border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+        <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-3">
+          <span class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Ramen Station</span>
+          <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Expendedoras inteligentes de ramen caliente</span>
+        </div>
+        <div class="flex items-center gap-6">
+          <a href="#maquina" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface" data-design-text-token="label-sm">Especificaciones</a>
+          <a href="#sabores" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface" data-design-text-token="label-sm">Sabores</a>
+          <a href="#cotizar" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface" data-design-text-token="label-sm">Cotizar</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="js/main.js"></script>
+</body></html>
